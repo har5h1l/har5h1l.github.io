@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "Newsreader";
+  src: url("./assets/fonts/newsreader-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -42,6 +50,8 @@
 }
 
 :root {
+  color-scheme: light;
+  --heading-font: "Newsreader", Baskerville, Georgia, serif;
   --radius: 1rem;
   --background: oklch(0.985 0.01 95);
   --foreground: oklch(0.24 0.03 240);
@@ -77,37 +87,33 @@
 }
 
 .dark {
-  --background: #10181e;
-  --foreground: #edf0ec;
-  --card: #151f26;
-  --card-foreground: #edf0ec;
-  --popover: #18232a;
-  --popover-foreground: #edf0ec;
-  --primary: #72bdc2;
-  --primary-foreground: #0e171c;
-  --secondary: #1d2a31;
-  --secondary-foreground: #e5e9e6;
-  --muted: #1b272e;
-  --muted-foreground: #a9b5bc;
-  --accent: #203139;
-  --accent-foreground: #8bced1;
-  --destructive: oklch(0.72 0.19 28);
-  --border: #314047;
-  --input: #314047;
-  --ring: #72bdc2;
-  --chart-1: oklch(0.76 0.08 205);
-  --chart-2: oklch(0.72 0.06 170);
-  --chart-3: oklch(0.78 0.1 85);
-  --chart-4: oklch(0.72 0.1 30);
-  --chart-5: oklch(0.72 0.1 310);
-  --sidebar: #151f26;
-  --sidebar-foreground: #edf0ec;
-  --sidebar-primary: #72bdc2;
-  --sidebar-primary-foreground: #0e171c;
-  --sidebar-accent: #203139;
-  --sidebar-accent-foreground: #8bced1;
-  --sidebar-border: #314047;
-  --sidebar-ring: #72bdc2;
+  color-scheme: dark;
+  --background: #222222;
+  --foreground: #efeee9;
+  --card: #323231;
+  --card-foreground: var(--foreground);
+  --popover: #292929;
+  --popover-foreground: var(--foreground);
+  --primary: #a9c8bf;
+  --primary-foreground: var(--background);
+  --secondary: #303030;
+  --secondary-foreground: var(--foreground);
+  --muted: #2b2b2b;
+  --muted-foreground: #bbbcb6;
+  --accent: #343937;
+  --accent-foreground: var(--foreground);
+  --destructive: #ec9690;
+  --border: #41413f;
+  --input: var(--border);
+  --ring: var(--primary);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @layer base {
@@ -132,11 +138,15 @@
     min-height: 100vh;
   }
 
+  .dark body {
+    background: var(--background);
+  }
+
   h1, h2, h3, h4, h5, h6 {
     color: var(--foreground);
     font-weight: 600;
-    font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    letter-spacing: -0.02em;
+    font-family: var(--heading-font);
+    letter-spacing: -0.01em;
   }
 
   a {
@@ -162,42 +172,20 @@
 }
 
 @layer components {
-  .page-shell {
-    @apply min-h-screen;
-  }
-
-  .content-grid {
-    @apply mx-auto max-w-6xl px-4 sm:px-6;
-  }
-
-  .hero-section {
-    @apply pb-14 pt-4 sm:pb-20 lg:pb-20;
-  }
-
-  .section-eyebrow {
-    color: var(--primary);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    margin: 0;
-    text-transform: uppercase;
+  .site-container {
+    @apply mx-auto w-full max-w-[56rem] px-5 sm:px-6;
   }
 
   .editorial-heading {
-    font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    font-family: var(--heading-font);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
-  .editorial-card {
-    @apply rounded-[24px] border border-border bg-card/94 shadow-[0_10px_30px_rgba(22,34,44,0.05)] transition-all duration-300;
-  }
-
-  .editorial-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 36px rgba(22, 34, 44, 0.08);
+  h1.editorial-heading {
+    font-weight: 500;
   }
 }
 

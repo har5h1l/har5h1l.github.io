@@ -1,29 +1,30 @@
-import { ArrowUpRight } from 'lucide-react'
+import { Link } from "react-router-dom";
 
-export function SectionHeading({ eyebrow, title, description, className = '', headingLevel = 2 }) {
-  const Heading = `h${headingLevel}`
-
+export function PageHeading({ title, description }) {
   return (
-    <div className={`max-w-3xl ${className}`}>
-      {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
-      <Heading className="editorial-heading text-3xl sm:text-4xl">{title}</Heading>
-      {description && <p className="mt-4 text-base sm:text-lg text-muted-foreground">{description}</p>}
-    </div>
-  )
+    <header className="max-w-[68ch] pb-8 sm:pb-10">
+      <h1 className="editorial-heading text-[2.375rem] sm:text-[2.75rem]">{title}</h1>
+      {description && (
+        <p className="mt-4 text-base leading-relaxed sm:text-lg">{description}</p>
+      )}
+    </header>
+  );
 }
 
-export function LinkChip({ href, label, className = '' }) {
-  const isInternalLink = href.startsWith('/')
-
+export function ResourceLinks({ links }) {
   return (
-    <a
-      href={href}
-      target={isInternalLink ? undefined : '_blank'}
-      rel={isInternalLink ? undefined : 'noopener noreferrer'}
-      className={`inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary hover:no-underline ${className}`}
-    >
-      <span>{label}</span>
-      <ArrowUpRight className="h-3.5 w-3.5" />
-    </a>
-  )
+    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {links.map(({ href, label }) => (
+        <li key={href}>
+          {href.startsWith("/") ? (
+            <Link className="underline" to={href}>{label}</Link>
+          ) : (
+            <a className="underline" href={href} target="_blank" rel="noopener noreferrer">
+              {label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
 }

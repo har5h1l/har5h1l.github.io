@@ -17,8 +17,16 @@
 - The previous expandable “Still curious?” UI is preserved under `src/archive/home-still-curious-archive.jsx` while the live button targets `#contact`.
 - Verification in this repo is commonly done with `npm test`, `npm run build`, and `npm run lint`; `pnpm` may be unavailable in some agent shells.
 
+## Live site status
+
+Read `docs/status.md` when present. Start or refresh it after each meaningful
+site checkpoint and before handing back substantive work, including blocked
+work. Keep a short snapshot of the affected pages, the copy or project data
+that changed, desktop and mobile checks, and the next step. Record publication
+state when it is known and link to the relevant change.
+
 ## Agent Process Hygiene
 
 - If the local Mac gets laggy, apps such as Chrome/Spotify fail to launch, or
-  MCP/Graphify/python/node children pile up under Codex/Cursor, use the
+  MCP/Python/node children pile up under Codex/Cursor, use the
   `cleaning-agent-process-storms` skill before killing processes.

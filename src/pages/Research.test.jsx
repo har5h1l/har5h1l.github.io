@@ -1,83 +1,98 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import Research from "./Research";
 
-vi.mock("framer-motion", () => ({
-  motion: new Proxy({}, { get: (_, key) => key }),
-}));
 afterEach(cleanup);
 
 describe("Research", () => {
-  it("renders the three retained research domains and their canonical anchors", () => {
+  it("renders research themes and their canonical anchors", () => {
     render(
       <MemoryRouter>
         <Research />
       </MemoryRouter>,
     );
     for (const [heading, id] of [
-      ["Autonomous and Embodied Intelligence", "autonomous-intelligence"],
-      ["Social Cognition and Multi-Agent Intelligence", "social-cognition"],
+      ["Robotics", "autonomous-intelligence"],
+      ["Multi-Agent Systems", "social-cognition"],
+      ["Thermodynamic Computing", "thermodynamic-computing"],
       ["Biomedical AI", "biomedical-ai"],
     ]) {
       expect(
-        screen.getByRole("heading", { name: heading }).closest("section"),
+        screen.getByRole("heading", { level: 2, name: heading }).closest("section"),
       ).toHaveAttribute("id", id);
     }
-    expect(screen.queryByRole("heading", { name: "Efficient Computation" })).not.toBeInTheDocument();
-    expect(document.querySelector('meta[name="description"]')).not.toHaveAttribute(
-      "content",
-      expect.stringContaining("efficient computation"),
-    );
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(4);
     expect(document.title).toBe("Research | Harshil Shah");
   });
 
-  it("uses domain-level publication links without role or recognition panels", () => {
+  it("shows names and a single project website inside VAMAI", () => {
     render(
       <MemoryRouter>
         <Research />
       </MemoryRouter>,
     );
-    const autonomous = screen
-      .getByRole("heading", { name: "Autonomous and Embodied Intelligence" })
-      .closest("section");
+    const robotics = screen.getByRole("region", { name: "Robotics" });
+    const vamai = within(robotics).getByText("VAMAI", { selector: "summary" });
+    fireEvent.click(vamai);
+
+    expect(within(robotics).getByText("Satyaki Maitra", { exact: true })).toBeVisible();
     expect(
-      within(autonomous).getByRole("link", { name: "View related outputs" }),
-    ).toHaveAttribute("href", "/publications#autonomous-intelligence");
-    expect(
-      screen.queryByText("Publications and features"),
-    ).not.toBeInTheDocument();
-    expect(screen.queryByText("CO-AUTHOR")).not.toBeInTheDocument();
+      within(vamai.closest("details")).getByRole("link", { name: "Project website" }),
+    ).toHaveAttribute("href", "https://www.shahmaitraresearch.com/vamai");
+    expect(within(robotics).getAllByRole("link", { name: "Project website" })).toHaveLength(1);
+    expect(screen.queryByRole("link", { name: "Related publications" })).not.toBeInTheDocument();
   });
 
-  it("groups autonomous and social projects in shared divided containers", () => {
+  it("lets readers expand named robotics and multi-agent projects independently", () => {
     render(
       <MemoryRouter>
         <Research />
       </MemoryRouter>,
     );
-    const autonomous = screen
-      .getByRole("heading", { name: "Autonomous and Embodied Intelligence" })
-      .closest("section");
-    expect(
-      within(autonomous).getByText("CURRENT"),
-    ).toBeInTheDocument();
-    expect(within(autonomous).getByText("2025")).toBeInTheDocument();
-    expect(within(autonomous).queryByText("Earlier work")).not.toBeInTheDocument();
-    expect(
-      within(autonomous).getByRole("link", { name: "GitHub" }),
-    ).toHaveAttribute("href", "https://github.com/JojiGitHub/Active-Inference-2025");
-    expect(
-      within(autonomous).getByRole("link", { name: "Poster" }),
-    ).toHaveAttribute(
-      "href",
-      "https://github.com/har5h1l/Active-Inference-AutoNav-2025/blob/main/An%20Active%20Inference%20Approach%20to%20Autonomus%20Navigation%20Trifold%20copy.pdf",
+    const robotics = screen.getByRole("region", { name: "Robotics" });
+    const multiAgent = screen.getByRole("region", { name: "Multi-Agent Systems" });
+    const vamai = within(robotics).getByText("VAMAI", { selector: "summary" });
+    const navigation = within(robotics).getByText(
+      "An Active Inference Approach to Autonomous Navigation",
+      { selector: "summary" },
     );
-    expect(
-      within(autonomous).getAllByTestId("research-entry-container"),
-    ).toHaveLength(1);
-    expect(
-      within(autonomous).getByTestId("research-entry-container").querySelectorAll("article"),
-    ).toHaveLength(2);
+
+    fireEvent.click(navigation);
+    expect(navigation.closest("details")).toHaveAttribute("open");
+    expect(vamai.closest("details")).not.toHaveAttribute("open");
+    expect(within(navigation.closest("details")).getByRole("link", { name: "GitHub" }))
+      .toHaveAttribute("href", "https://github.com/JojiGitHub/Active-Inference-2025");
+    expect(within(navigation.closest("details")).getByRole("link", { name: "Poster" }))
+      .toBeVisible();
+
+    const affect = within(multiAgent).getByText(
+      "Partner-Specific Affective Precision in Social Active Inference",
+      { selector: "summary" },
+    );
+    fireEvent.click(affect);
+    expect(within(affect.closest("details")).getByRole("link", { name: "Preprint" }))
+      .toHaveAttribute("href", "https://arxiv.org/abs/2609.24876");
+    expect(screen.queryByText("Project details", { selector: "summary" })).not.toBeInTheDocument();
+  });
+
+  it("lets readers expand a biomedical collaboration independently", () => {
+    render(
+      <MemoryRouter>
+        <Research />
+      </MemoryRouter>,
+    );
+    const biomedical = screen.getByRole("region", { name: "Biomedical AI" });
+    expect(within(biomedical).getByText(/I am also involved in collaborative research/)).toBeVisible();
+    const projects = biomedical.querySelectorAll("details");
+    expect(projects).toHaveLength(3);
+
+    fireEvent.click(within(biomedical).getByText("fMRI Foundation Model"));
+    expect(projects[0]).not.toHaveAttribute("open");
+    expect(projects[1]).not.toHaveAttribute("open");
+    expect(projects[2]).toHaveAttribute("open");
+    expect(within(projects[2]).getByRole("link", { name: "MedARC" })).toHaveAttribute(
+      "href", "https://www.medarc.ai/",
+    );
   });
 });

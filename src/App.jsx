@@ -5,7 +5,6 @@ import {
   Route,
   useParams,
 } from "react-router-dom";
-import { ThemeProvider } from "@/components/theme-provider";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -36,35 +35,33 @@ function LegacyProjectRedirect() {
 
 function App() {
   return (
-    <ThemeProvider defaultTheme="light" storageKey="harshil-theme">
-      <Router>
-        <ScrollToTop />
-        <div className="min-h-screen flex flex-col font-sans text-foreground">
-          <Navigation />
-          <main className="flex-1 pt-24 sm:pt-28">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/research" element={<Research />} />
-              <Route path="/publications" element={<Publications />} />
-              <Route path="/updates" element={<Updates />} />
-              <Route
-                path="/projects"
-                element={<Navigate to="/research" replace />}
-              />
-              <Route
-                path="/projects/:slug"
-                element={<LegacyProjectRedirect />}
-              />
-              <Route
-                path="/blog"
-                element={<Navigate to="/#writing" replace />}
-              />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </Router>
-    </ThemeProvider>
+    <Router>
+      <ScrollToTop />
+      <div className="flex min-h-screen flex-col text-foreground">
+        <Navigation />
+        <main className="site-container flex-1 pt-8 sm:pt-16">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/research" element={<Research />} />
+            <Route path="/publications" element={<Publications />} />
+            <Route path="/updates" element={<Updates />} />
+            <Route
+              path="/projects"
+              element={<Navigate to="/research" replace />}
+            />
+            <Route
+              path="/projects/:slug"
+              element={<LegacyProjectRedirect />}
+            />
+            <Route
+              path="/blog"
+              element={<Navigate to="/#writing" replace />}
+            />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

@@ -1,118 +1,91 @@
-import { motion as Motion } from "framer-motion";
-import { SectionHeading, LinkChip } from "@/components/editorial";
+import { ResourceLinks } from "@/components/editorial";
 import { Seo } from "@/components/seo";
-import { researchDomains } from "@/data/research";
+import { researchDomains, researchIntro } from "@/data/research";
 
-function ResearchEntry({ entry, index }) {
-  return (
-    <article
-      className={
-        entry.secondary || index > 0
-          ? "border-t border-border px-5 py-6 sm:px-6"
-          : "px-5 py-6 sm:px-6"
-      }
-    >
-      <p className="section-eyebrow">{entry.status}</p>
-      <h3
-        className={`editorial-heading mt-2 text-foreground ${
-          entry.secondary ? "text-xl sm:text-2xl" : "text-2xl"
-        }`}
-      >
-        {entry.title}
-      </h3>
-      {entry.subtitle && (
-        <p className="mt-2 text-base text-foreground/80">{entry.subtitle}</p>
-      )}
-      {entry.supportingTitle && (
-        <p className="mt-2 text-sm text-muted-foreground">
-          {entry.supportingTitle}
-        </p>
-      )}
-      {entry.byline && (
-        <p className="mt-2 text-sm text-muted-foreground">{entry.byline}</p>
-      )}
-      <p className="mt-4 max-w-4xl text-base leading-8 text-muted-foreground">
-        {entry.description}
+function ResearchParagraphs({ paragraphs }) {
+  return paragraphs.map((paragraph) => {
+    if (typeof paragraph === "string") return <p key={paragraph}>{paragraph}</p>;
+
+    return (
+      <p key={paragraph[0]}>
+        {paragraph.map((part) =>
+          typeof part === "string"
+            ? part
+            : <strong key={part.emphasis}>{part.emphasis}</strong>,
+        )}
       </p>
-      {!!entry.links?.length && (
-        <div className="mt-5 flex flex-wrap gap-2">
-          {entry.links.map((link) => (
-            <LinkChip key={link.href} href={link.href} label={link.label} />
-          ))}
-        </div>
+    );
+  });
+}
+
+function ResearchEntryContent({ entry }) {
+  return (
+    <>
+      {entry.subtitle && <p className="mt-1">{entry.subtitle}</p>}
+      {entry.supportingTitle && (
+        <p className="mt-1 text-sm text-muted-foreground">{entry.supportingTitle}</p>
       )}
-    </article>
+      {entry.byline && <p className="mt-2 text-sm text-muted-foreground">{entry.byline}</p>}
+      <p className="mt-3 leading-relaxed">{entry.description}</p>
+      {entry.links?.length > 0 && <ResourceLinks links={entry.links} />}
+    </>
+  );
+}
+
+function ProjectDetails({ entries }) {
+  return (
+    <div className="mt-5 max-w-[72ch] border-b border-border">
+      {entries.map((entry) => (
+        <details key={entry.title} className="border-t border-border py-4">
+          <summary className="editorial-heading cursor-pointer text-[1.375rem] text-primary underline">
+            {entry.title}
+          </summary>
+          <ResearchEntryContent entry={entry} />
+        </details>
+      ))}
+    </div>
   );
 }
 
 export default function Research() {
   return (
-    <div className="page-shell">
+    <div className="pb-12 sm:pb-16">
       <Seo
         title="Research | Harshil Shah"
-        description="Harshil Shah’s research in autonomous and embodied intelligence, social cognition, and biomedical AI."
-        keywords="Harshil Shah research, autonomous intelligence, embodied intelligence, social cognition, biomedical AI"
+        description="Harshil Shah’s research on acting under uncertainty, social learning, thermodynamic computing, and biomedical machine learning."
+        keywords="Harshil Shah research, Active Inference, autonomous intelligence, social learning, thermodynamic computing, biomedical AI"
       />
 
-      <section className="content-grid py-10 sm:py-14">
-        <SectionHeading
-          eyebrow="Research"
-          title="Research"
-          description="My research asks how intelligent systems can form and revise models of their environments and other agents, adapt their behavior, and act under uncertainty. I explore these questions through autonomous robotics, multi-agent systems, and biomedical knowledge graphs, alongside emerging work in probabilistic and thermodynamic computing."
-        />
-      </section>
+      <header className="max-w-[68ch] space-y-4 pb-8 text-base leading-relaxed sm:pb-10 sm:text-lg">
+        <h1 className="editorial-heading text-[2.375rem] sm:text-[2.75rem]">Research</h1>
+        <ResearchParagraphs paragraphs={researchIntro} />
+      </header>
 
-      <section className="content-grid pb-16 sm:pb-24">
-        <div className="space-y-16">
-          {researchDomains.map((domain, index) => (
-            <Motion.section
-              key={domain.id}
-              id={domain.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.35, delay: index * 0.04 }}
-              className="scroll-mt-32 border-t border-border pt-12 first:border-t-0 first:pt-0"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="editorial-heading text-3xl text-foreground">
-                  {domain.title}
-                </h2>
-                {domain.status && (
-                  <p className="section-eyebrow">{domain.status}</p>
-                )}
-              </div>
-              <div className="mt-5 max-w-4xl space-y-5 text-lg leading-9 text-muted-foreground">
-                {domain.overview.split("\n\n").map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+      {researchDomains.map((domain) => (
+        <section
+          key={domain.id}
+          id={domain.id}
+          aria-labelledby={`${domain.id}-heading`}
+          className="scroll-mt-28 border-t border-border py-7 sm:py-9"
+        >
+          <h2 id={`${domain.id}-heading`} className="editorial-heading text-[1.75rem]">
+            {domain.title}
+          </h2>
+          <div className="mt-4 max-w-[72ch] space-y-3 leading-relaxed">
+            <ResearchParagraphs paragraphs={domain.overview} />
+            {domain.highlights && (
+              <ul className="list-disc space-y-2 pl-5">
+                {domain.highlights.map(({ title, description }) => (
+                  <li key={title}><strong>{title}:</strong> {description}</li>
                 ))}
-              </div>
-              {domain.entries && (
-                <div
-                  data-testid="research-entry-container"
-                  className="mt-8 rounded-[24px] border border-border bg-card"
-                >
-                  {domain.entries.map((entry, entryIndex) => (
-                    <ResearchEntry
-                      key={entry.title}
-                      entry={entry}
-                      index={entryIndex}
-                    />
-                  ))}
-                </div>
-              )}
-              {domain.outputHref && (
-                <div className="mt-7">
-                  <LinkChip
-                    href={domain.outputHref}
-                    label="View related outputs"
-                  />
-                </div>
-              )}
-            </Motion.section>
-          ))}
-        </div>
-      </section>
+              </ul>
+            )}
+          </div>
+          {domain.entries?.length > 0 && (
+            <ProjectDetails entries={domain.entries} />
+          )}
+        </section>
+      ))}
     </div>
   );
 }

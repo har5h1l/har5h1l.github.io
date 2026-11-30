@@ -1,56 +1,45 @@
-import { Moon, Sun, Monitor } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { useTheme } from '@/components/theme-provider'
+import { useLayoutEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
-export function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
+const storageKey = "harshil-theme";
 
-  const toggleTheme = () => {
-    // Cycle through light → dark → system → light
-    const themes = ['light', 'dark', 'system']
-    const currentIndex = themes.indexOf(theme)
-    const nextIndex = (currentIndex + 1) % themes.length
-    setTheme(themes[nextIndex])
+function readDarkPreference() {
+  try {
+    return window.localStorage.getItem(storageKey) === "dark";
+  } catch {
+    return false;
   }
-
-  const getIcon = () => {
-    switch (theme) {
-      case 'light':
-        return <Sun className="h-4 w-4" />
-      case 'dark':
-        return <Moon className="h-4 w-4" />
-      case 'system':
-        return <Monitor className="h-4 w-4" />
-      default:
-        return <Sun className="h-4 w-4" />
-    }
-  }
-
-  const getTitle = () => {
-    switch (theme) {
-      case 'light':
-        return 'Switch to dark mode'
-      case 'dark':
-        return 'Switch to system theme'
-      case 'system':
-        return 'Switch to light mode'
-      default:
-        return 'Toggle theme'
-    }
-  }
-
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={toggleTheme}
-      title={getTitle()}
-      className="h-9 w-9"
-      aria-label="Toggle theme"
-    >
-      {getIcon()}
-      <span className="sr-only">{getTitle()}</span>
-    </Button>
-  )
 }
 
+export function ThemeToggle() {
+  const [isDark, setIsDark] = useState(readDarkPreference);
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+  }, [isDark]);
+
+  function toggleTheme() {
+    const nextIsDark = !isDark;
+    setIsDark(nextIsDark);
+    try {
+      window.localStorage.setItem(storageKey, nextIsDark ? "dark" : "light");
+    } catch {
+      // The toggle still works for this visit when storage is unavailable.
+    }
+  }
+
+  const label = isDark ? "Switch to light theme" : "Switch to dark theme";
+  const Icon = isDark ? Sun : Moon;
+
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+    >
+      <Icon aria-hidden="true" size={17} strokeWidth={1.65} />
+    </button>
+  );
+}

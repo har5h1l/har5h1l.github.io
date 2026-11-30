@@ -1,12 +1,8 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import Home from "./Home";
-import { updates } from "@/data/updates";
 
-vi.mock("framer-motion", () => ({
-  motion: new Proxy({}, { get: (_, key) => key }),
-}));
 afterEach(cleanup);
 
 function renderHome() {
@@ -18,62 +14,47 @@ function renderHome() {
 }
 
 describe("Home", () => {
-  it("keeps the requested hero, current updates, and writing destinations", () => {
+  it("keeps the research framing and project links together in the introduction", () => {
     renderHome();
-    expect(
-      screen.getByRole("link", { name: "Research Interests" }),
-    ).toHaveAttribute("href", "#research-direction");
-    expect(
-      screen.getByText(/I’m a student researcher from the Bay Area/),
-    ).toBeInTheDocument();
-    expect(screen.getAllByTestId("homepage-update")).toHaveLength(3);
-    expect(updates.length).toBeGreaterThan(4);
-    expect(
-      screen.getByRole("link", { name: "Read on Substack" }),
-    ).toHaveAttribute("href", "https://substack.com/@harshilshah28");
-    expect(screen.getByRole("link", { name: "Browse Medium" })).toHaveAttribute(
-      "href",
-      "https://medium.com/@harshilshah28",
+    const intro = screen.getByRole("region", { name: "Hi, I’m Harshil!" });
+
+    expect(within(intro).getByText(/I’m a student researcher from the Bay Area/)).toBeInTheDocument();
+    expect(within(intro).getByText(/learn by harnessing thermal fluctuations/)).toBeInTheDocument();
+    expect(within(intro).getByRole("link", { name: "autonomous robotics" })).toHaveAttribute(
+      "href", "/research#autonomous-intelligence",
     );
+    expect(within(intro).getByRole("link", { name: "multi-agent systems" })).toHaveAttribute(
+      "href", "/research#social-cognition",
+    );
+    expect(screen.queryByRole("heading", { name: /^(Current|Selected) research$/i })).not.toBeInTheDocument();
   });
 
-  it("uses concise current-research cards without status or author filler", () => {
+  it("shows recent updates, the original personal links, and the writing destinations", () => {
     renderHome();
-    const beyond = screen
-      .getByRole("heading", { name: "Beyond the lab" })
-      .closest("section");
-    expect(
-      within(beyond).getByRole("link", { name: "R.I.S.E. Tennis" }),
-    ).toHaveAttribute("href", "https://risetennis.org/");
-    expect(
-      screen.getByRole("heading", { name: "Current research" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("RESEARCH")).toBeInTheDocument();
-    expect(screen.getByText("AUTONOMOUS SYSTEMS")).toBeInTheDocument();
-    expect(screen.getByText("SOCIAL COGNITION")).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "A training-free hierarchical Active Inference architecture for autonomous UAV navigation in unfamiliar, GNSS-denied environments.",
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Research on how agents represent confidence in their models of other agents, translate social beliefs into action, and learn from others without simply copying them.",
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText("Current flagship research with Satyaki Maitra"),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText(/Partner-Specific Affective Precision — accepted full paper/),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Explore all research" }),
-    ).toHaveAttribute("href", "/research");
-    expect(screen.queryByText("View All Projects")).not.toBeInTheDocument();
-    expect(document.querySelector('meta[name="keywords"]')).not.toHaveAttribute(
-      "content",
-      expect.stringContaining("NeuroAI"),
+    const beyond = screen.getByRole("region", { name: "Beyond the lab" });
+    const intro = screen.getByRole("region", { name: "Hi, I’m Harshil!" });
+    const writing = within(intro).getByRole("list", { name: "Writing" });
+
+    const news = screen.getByRole("region", { name: "Recent updates" });
+    expect(within(news).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(news).getByText("I presented two talks at the 6th Applied Active Inference Symposium."))
+      .toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "All updates" })).toHaveAttribute("href", "/updates");
+    expect(within(beyond).getByRole("link", { name: "R.I.S.E. Tennis" })).toHaveAttribute(
+      "href", "https://risetennis.org/",
+    );
+    expect(within(beyond).getByRole("link", { name: "SkillSprout" })).toHaveAttribute(
+      "href", "https://www.skill-sprout.org/",
+    );
+    expect(writing).toHaveAttribute("id", "writing");
+    expect(within(writing).getByRole("link", { name: "Substack" })).toHaveAttribute(
+      "href", "https://substack.com/@harshilshah28",
+    );
+    expect(within(writing).getByRole("link", { name: "Medium" })).toHaveAttribute(
+      "href", "https://medium.com/@harshilshah28",
+    );
+    expect(within(intro).getByRole("link", { name: "28hshah@gmail.com" })).toHaveAttribute(
+      "href", "mailto:28hshah@gmail.com",
     );
   });
 });

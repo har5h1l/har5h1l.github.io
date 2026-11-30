@@ -1,59 +1,147 @@
+import { droneSuiteIsefAbstract, publicationAnchors, symposiumTalks } from "./publications";
+
+const [vamaiTalk, affectivePrecisionTalk] = symposiumTalks.map(({ id, title }) => ({
+  label: title,
+  href: `/publications#${id}`,
+}));
+
 export const updates = [
   {
-    date: 'JULY 2026',
-    title: 'Two Acceptances at IWAI 2026',
-    description: 'Partner-Specific Affective Precision was accepted as a full paper, while VAMAI was accepted as a poster at IWAI 2026.',
+    date: "2026-11",
+    title: "6th Applied Active Inference Symposium",
+    summary: "I presented two talks at the 6th Applied Active Inference Symposium.",
+    description: [
+      "I presented two prerecorded talks: ",
+      vamaiTalk,
+      " and ",
+      affectivePrecisionTalk,
+      ".",
+    ],
   },
   {
-    date: 'JULY 2026',
-    title: 'UCSB SRA: Probabilistic Computing',
-    description: 'Completed UCSB Summer Research Academies’ Probabilistic Computing track, studying probability, Monte Carlo methods, sampling, optimization, and probabilistic learning, and presented a collaborative research project at the program’s capstone seminar.',
+    date: "2026-10",
+    title: "International Workshop on Active Inference (IWAI 2026)",
+    summary: "Two of our projects were listed for spotlight and poster sessions at IWAI 2026 in Madrid.",
+    description: [
+      "At IWAI 2026 in Madrid, the spotlight and poster program listed ",
+      { label: "our work on partner-specific affective precision", href: "/publications#social-cognition" },
+      " on October 14 and ",
+      { label: "VAMAI", href: "/publications#autonomous-intelligence" },
+      " on October 16.",
+    ],
   },
   {
-    date: 'MARCH 2026',
-    title: 'ACSEF Grand Award / ISEF Finalist',
-    description: 'Recognized for VAMAI, an affordance-based hierarchical active inference approach to autonomous drone navigation.',
-    links: [{ label: 'View Project', href: 'https://www.shahmaitraresearch.com/vamai' }],
+    date: "2026-07",
+    title: "UCSB Summer Research Academies",
+    summary: "I completed the Probabilistic Computing research track at UC Santa Barbara.",
+    description: "I spent the summer at UC Santa Barbara studying probabilistic computing, with a focus on Monte Carlo methods, sampling, optimization, and probabilistic learning. I presented a collaborative research project at the program’s capstone seminar.",
   },
   {
-    date: 'JANUARY 2026',
-    title: 'Congressional App Challenge District Finalist',
-    description: 'WellnessGrid received district finalist recognition in the Congressional App Challenge.',
-    links: [{ label: 'Official Challenge', href: 'https://www.congressionalappchallenge.us/' }],
+    date: "2026-07",
+    title: "Two Acceptances at IWAI 2026",
+    description: [
+      "Our work on ",
+      { label: "partner-specific affective precision", href: "/publications#social-cognition" },
+      " was accepted as a full paper, and ",
+      { label: "VAMAI", href: "/publications#autonomous-intelligence" },
+      " was accepted for a spotlight and poster at IWAI 2026.",
+    ],
   },
   {
-    date: 'NOVEMBER 2025',
-    title: '5th Active Inference Symposium Presentation',
-    description: 'Presented work on hierarchical active inference for autonomous drone navigation at the 5th Active Inference Symposium.',
-    links: [{ label: 'Recording', href: 'https://www.youtube.com/watch?v=1q40Jqk1HYs&t=36000s' }],
+    date: "2026-05",
+    title: "Regeneron International Science and Engineering Fair",
+    summary: "We presented our autonomous navigation research at Regeneron ISEF.",
+    description: [
+      "We presented ",
+      { label: "VAMAI", href: "https://www.shahmaitraresearch.com/vamai" },
+      " at Regeneron ISEF in Phoenix, Arizona, where it was listed as ",
+      { label: "DroneSuite", href: droneSuiteIsefAbstract },
+      " in the Robotics and Intelligent Machines category.",
+    ],
   },
   {
-    date: 'JULY 2025',
-    title: 'IWAI 2025 Presentation Accepted',
-    description: 'Accepted to present an earlier VAMAI workshop version on affordance theory and scalable policy selection in autonomous drone navigation.',
-    links: [{ label: 'Workshop', href: 'https://iwaiworkshop.github.io/' }],
+    date: "2026-03",
+    title: "ACSEF Grand Award",
+    description: [
+      "Our work on ",
+      { label: "VAMAI", href: "https://www.shahmaitraresearch.com/vamai" },
+      " received first place and the Grand Award at the Alameda County Science and Engineering Fair, qualifying us for Regeneron ISEF.",
+    ],
   },
   {
-    date: 'MAY 2025',
-    title: 'ACSEF Second Place for Autonomous Navigation',
-    description: 'Placed second in Computational Biology at the Alameda County Science and Engineering Fair for an earlier active-inference autonomous-navigation project.',
+    date: "2026-01",
+    title: "Congressional App Challenge",
+    description: [
+      "Our app, WellnessGrid, was named a district finalist in the ",
+      { label: "Congressional App Challenge", href: "https://www.congressionalappchallenge.us/" },
+      ".",
+    ],
   },
   {
-    date: 'MARCH 2025',
-    title: 'Active Inference Institute Newsletter Feature',
-    description: 'Earlier autonomous-navigation work was featured in the Active Inference Institute’s March newsletter.',
-    links: [{ label: 'March Newsletter', href: 'https://activeinferenceinstitute.substack.com/p/march-2025-newsletter-active-inference' }],
+    date: "2025-11",
+    title: "5th Applied Active Inference Symposium",
+    description: [
+      "We presented ",
+      {
+        label: "our work on combining hierarchical active inference and affordance theory",
+        href: `/publications#${publicationAnchors.symposium2025}`,
+      },
+      " for scalable policy selection in autonomous drone navigation.",
+    ],
   },
   {
-    date: '2025',
-    title: 'Active Inference Institute Quarterly Roundtable',
-    description: 'Earlier autonomous-navigation work was included in an Active Inference Institute quarterly roundtable.',
-    links: [{ label: 'Quarterly Roundtable', href: 'https://www.youtube.com/live/aEe8y9Ebs10?si=jMUqsJ8YDQ0rBfKN&t=2689' }],
+    date: "2025-10",
+    title: "International Workshop on Active Inference (IWAI 2025)",
+    description: [
+      "We presented our work on ",
+      { label: "hierarchical active inference for autonomous navigation", href: `/publications#${publicationAnchors.iwai2025}` },
+      " in a spotlight and poster session at IWAI 2025 in Montréal.",
+    ],
   },
   {
-    date: 'JANUARY 2025',
-    title: 'Active Inference Institute Newsletter Feature',
-    description: 'Earlier autonomous-navigation work was featured in the Active Inference Institute’s January newsletter.',
-    links: [{ label: 'January Newsletter', href: 'https://activeinferenceinstitute.substack.com/p/january-2025-newsletter-active-inference' }],
+    date: "2025-07",
+    title: "IWAI 2025 Acceptance",
+    description: [
+      "Our work on autonomous navigation was accepted for presentation at ",
+      { label: "IWAI 2025", href: "https://iwaiworkshop.github.io/2025.html" },
+      ".",
+    ],
   },
-]
+  {
+    date: "2025-05",
+    title: "Alameda County Science and Engineering Fair",
+    description: "We placed second in Computational Biology for our early work on active inference for autonomous navigation.",
+  },
+  {
+    date: "2025-03",
+    title: "Active Inference Institute Newsletter",
+    description: [
+      "The Active Inference Institute featured our work on autonomous navigation in its ",
+      { label: "March newsletter", href: "https://activeinferenceinstitute.substack.com/p/march-2025-newsletter-active-inference" },
+      ".",
+    ],
+  },
+  {
+    date: "2025-01",
+    title: "Active Inference Institute Newsletter",
+    description: [
+      "The Active Inference Institute featured our early work on autonomous navigation in its ",
+      { label: "January newsletter", href: "https://activeinferenceinstitute.substack.com/p/january-2025-newsletter-active-inference" },
+      ".",
+    ],
+  },
+  {
+    date: "2025",
+    title: "Active Inference Institute Quarterly Roundtable",
+    description: [
+      "Our work on autonomous navigation was featured in an ",
+      {
+        label: "Active Inference Institute quarterly roundtable",
+        href: "https://www.youtube.com/live/aEe8y9Ebs10?si=jMUqsJ8YDQ0rBfKN&t=2689",
+      },
+      ".",
+    ],
+  },
+];
+
+export const recentUpdates = updates.filter(({ summary }) => summary);

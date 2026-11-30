@@ -1,15 +1,34 @@
-import { motion as Motion } from 'framer-motion'
-import { LinkChip, SectionHeading } from '@/components/editorial'
-import { Seo } from '@/components/seo'
-import { updates } from '@/data/updates'
+import { PageHeading } from "@/components/editorial";
+import { Seo } from "@/components/seo";
+import { UpdateTimeline } from "@/components/update-timeline";
+import { updates } from "@/data/updates";
+
+const updatesByYear = new Map();
+for (const update of updates) {
+  const year = update.date.slice(0, 4);
+  if (!updatesByYear.has(year)) updatesByYear.set(year, []);
+  updatesByYear.get(year).push(update);
+}
 
 export default function Updates() {
-  return <div className="page-shell">
-    <Seo title="Updates | Harshil Shah" description="Research, publication, presentation, academic, and project milestones from Harshil Shah." />
-    <section className="content-grid py-10 sm:py-14"><SectionHeading eyebrow="Timeline" title="Updates" headingLevel={1} description="Selected milestones from my research, presentations, academic programs, projects, and community work." /></section>
-    <section className="content-grid pb-16 sm:pb-24"><div className="space-y-5">{updates.map((update, index) => <Motion.article key={`${update.date}-${update.title}`} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: index * 0.03 }} className="rounded-[24px] border border-border bg-card p-6 sm:p-7">
-      <p className="section-eyebrow">{update.date}</p><h2 className="editorial-heading mt-3 text-2xl text-foreground">{update.title}</h2><p className="mt-3 max-w-3xl leading-7 text-muted-foreground">{update.description}</p>
-      {update.links?.length ? <div className="mt-5 flex flex-wrap gap-2">{update.links.map((link) => <LinkChip key={link.href} {...link} />)}</div> : null}
-    </Motion.article>)}</div></section>
-  </div>
+  return (
+    <div className="pb-12 sm:pb-16">
+      <Seo
+        title="Updates | Harshil Shah"
+        description="Research, publication, presentation, academic, and project milestones from Harshil Shah."
+      />
+      <PageHeading title="Updates" />
+
+      {[...updatesByYear].map(([year, items]) => (
+        <section
+          key={year}
+          aria-labelledby={`updates-${year}`}
+          className="border-t border-border py-6 first-of-type:border-t-0 first-of-type:pt-0 sm:py-8"
+        >
+          <h2 id={`updates-${year}`} className="editorial-heading mb-4 text-[1.75rem]">{year}</h2>
+          <UpdateTimeline items={items} />
+        </section>
+      ))}
+    </div>
+  );
 }

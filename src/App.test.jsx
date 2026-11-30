@@ -1,10 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/theme-provider", () => ({
-  ThemeProvider: ({ children }) => children,
-}));
-
 vi.mock("@/components/navigation", () => ({
   Navigation: () => <div>Navigation</div>,
 }));

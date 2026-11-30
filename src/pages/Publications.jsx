@@ -1,87 +1,56 @@
-import { motion as Motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { publicationSections } from "@/data/publications";
-import { SectionHeading, LinkChip } from "@/components/editorial";
+import { PageHeading, ResourceLinks } from "@/components/editorial";
 import { Seo } from "@/components/seo";
+import { publicationSections } from "@/data/publications";
+
+function Citation({ item }) {
+  const links = item.researchArea
+    ? [
+        ...item.links,
+        { href: `/research#${item.researchArea}`, label: "Back to research area" },
+      ]
+    : item.links;
+
+  return (
+    <li id={item.id ?? item.researchArea} className="scroll-mt-28">
+      <p className="leading-relaxed">
+        {item.authors && <>{item.authors}.{" "}</>}
+        <cite className="font-medium not-italic">{item.title}.</cite>
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {item.venue} ({item.type}).
+      </p>
+      <ResourceLinks links={links} />
+    </li>
+  );
+}
 
 export default function Publications() {
   return (
-    <div className="page-shell">
+    <div className="pb-12 sm:pb-16">
       <Seo
         title="Publications | Harshil Shah"
-        description="Papers, posters, and presentations from Harshil Shah’s research in Active Inference, autonomous systems, and social cognition."
+        description="Papers, presentations, and science fair entries from Harshil Shah’s research."
         keywords="Harshil Shah publications, Active Inference papers, autonomous systems, social cognition"
       />
-      <section className="content-grid py-10 sm:py-14">
-        <SectionHeading
-          eyebrow="Research outputs"
-          title="Publications"
-          description="Papers, posters, and presentations arising from my research."
-        />
-      </section>
-      <section className="content-grid pb-16 sm:pb-24">
-        <div className="space-y-16">
-          {publicationSections.map((section, sectionIndex) => (
-            <Motion.section
-              key={section.id}
-              id={section.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.35, delay: sectionIndex * 0.05 }}
-              className="scroll-mt-32 border-t border-border pt-12 first:border-t-0 first:pt-0"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="editorial-heading text-2xl text-foreground">
-                  {section.title}
-                </h2>
-                <Link
-                  to={`/research#${section.id}`}
-                  className="text-sm text-primary underline hover:no-underline"
-                >
-                  Back to research area
-                </Link>
-              </div>
-              <div className="mt-6 space-y-6">
-                {section.items.map((item) => (
-                  <article
-                    key={`${item.title}-${item.venue}`}
-                    className="border-t border-border pt-6 first:border-t-0 first:pt-0"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="max-w-3xl">
-                        <h3 className="editorial-heading text-xl text-foreground">
-                          {item.title}
-                        </h3>
-                        {item.authors && (
-                          <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                            {item.authors}
-                          </p>
-                        )}
-                        <p className="mt-2 text-sm font-medium text-foreground/75">
-                          {item.venue}
-                        </p>
-                      </div>
-                      <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-                        {item.type}
-                      </span>
-                    </div>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {item.links.map((link) => (
-                        <LinkChip
-                          key={link.href}
-                          href={link.href}
-                          label={link.label}
-                        />
-                      ))}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </Motion.section>
-          ))}
-        </div>
-      </section>
+      <PageHeading title="Publications" />
+
+      {publicationSections.map((section) => (
+        <section
+          key={section.id}
+          id={section.id}
+          aria-labelledby={`${section.id}-heading`}
+          className="scroll-mt-28 border-t border-border py-7 sm:py-9"
+        >
+          <h2 id={`${section.id}-heading`} className="editorial-heading text-[1.75rem]">
+            {section.title}
+          </h2>
+          <ul className="mt-5 max-w-[76ch] space-y-7">
+            {section.items.map((item) => (
+              <Citation key={`${item.title}-${item.venue}`} item={item} />
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
