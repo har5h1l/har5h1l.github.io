@@ -2,6 +2,8 @@
 
 ## December 4, 2026
 
+- [Publications](../src/pages/Publications.jsx) now lists *Learning by Explaining: Social Inference and Learning in Active Inference* as a 2026 preprint, with the GitHub repository as its citation link.
+- Checked the new citation in the Publications page; its long title wraps cleanly in the current narrow browser view.
 - [Research](../src/pages/Research.jsx) now uses the full title *Learning by Explaining: Social Inference and Learning in Active Inference* for the Social Learning entry, with an abstract-based description of its theory-of-mind framework, structural synchrony, and manuscript/repository links.
 - [Updates](../src/pages/Updates.jsx) includes a December 2026 item announcing the first preprint draft, describing the framework and its evaluation across two foraging tasks, with manuscript and repository links.
 - Checked the Research and Updates pages at 1280 px and 480 px. The long project title and copy wrap cleanly, with no horizontal overflow.

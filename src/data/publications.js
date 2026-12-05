@@ -36,6 +36,16 @@ export const publicationSections = [
     title: "Papers",
     items: [
       {
+        title:
+          "Learning by Explaining: Social Inference and Learning in Active Inference",
+        authors: "Harshil Shah",
+        venue: "Preprint, 2026",
+        type: "Preprint",
+        links: [
+          { label: "GitHub", href: "https://github.com/har5h1l/social_aif" },
+        ],
+      },
+      {
         researchArea: "social-cognition",
         title:
           "Partner-Specific Affective Precision in Social Active Inference",
