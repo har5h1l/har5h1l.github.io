@@ -1,5 +1,12 @@
 # Site status
 
+## December 4, 2026
+
+- [Research](../src/pages/Research.jsx) now uses the full title *Learning by Explaining: Social Inference and Learning in Active Inference* for the Social Learning entry, with an abstract-based description of its theory-of-mind framework, structural synchrony, and manuscript/repository links.
+- [Updates](../src/pages/Updates.jsx) includes a December 2026 item announcing the first preprint draft, describing the framework and its evaluation across two foraging tasks, with manuscript and repository links.
+- Checked the Research and Updates pages at 1280 px and 480 px. The long project title and copy wrap cleanly, with no horizontal overflow.
+- **Publishing:** Changes are local and have not been published. Next step: commit and push to `main` when ready.
+
 ## November 29, 2026
 
 - [Homepage](../src/pages/Home.jsx) uses Harshil’s research introduction and updated Beyond the Lab paragraph, with links to R.I.S.E. Tennis and SkillSprout. The portrait has a slight zoom and crops primarily at the bottom. GitHub, LinkedIn, Substack, Medium, and email sit under the portrait.

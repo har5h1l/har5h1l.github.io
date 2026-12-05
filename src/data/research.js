@@ -81,9 +81,13 @@ export const researchDomains = [
         ],
       },
       {
-        title: "Social Learning",
+        title: "Learning by Explaining: Social Inference and Learning in Active Inference",
         description:
-          "This project studies how an active-inference agent can learn useful strategies from another agent while evaluating them through its own preferences. I’m particularly interested in whether that information can be retained and applied after the other agent is no longer present.",
+          "We formulate a general theory-of-mind framework for active inference based on structural synchrony: an agent explains another through the structure of its own generative model and inference procedures. By jointly inferring the other agent’s preferences and subjective beliefs alongside the shared environment, the learner can interpret and predict its behavior and learn from social observations.",
+        links: [
+          { label: "Manuscript", href: "https://github.com/har5h1l/social_aif/blob/main/manuscript/paper.pdf" },
+          { label: "GitHub", href: "https://github.com/har5h1l/social_aif" },
+        ],
       },
     ],
   },

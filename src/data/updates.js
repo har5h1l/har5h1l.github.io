@@ -7,6 +7,18 @@ const [vamaiTalk, affectivePrecisionTalk] = symposiumTalks.map(({ id, title }) =
 
 export const updates = [
   {
+    date: "2026-12",
+    title: "Learning by Explaining preprint draft",
+    summary: "The first preprint draft of Learning by Explaining: Social Inference and Learning in Active Inference is ready.",
+    description: [
+      "We formulate a theory-of-mind and social-learning framework for active inference based on structural synchrony, then evaluate it across two foraging tasks. Read the ",
+      { label: "manuscript", href: "https://github.com/har5h1l/social_aif/blob/main/manuscript/paper.pdf" },
+      " or explore the ",
+      { label: "project repository", href: "https://github.com/har5h1l/social_aif" },
+      ".",
+    ],
+  },
+  {
     date: "2026-11",
     title: "6th Applied Active Inference Symposium",
     summary: "I presented two talks at the 6th Applied Active Inference Symposium.",
