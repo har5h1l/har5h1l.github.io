@@ -74,10 +74,13 @@ export const publicationSections = [
         title:
           "Empathy Modeling in Active Inference Agents for Perspective-Taking and Alignment",
         authors:
-          "Mahault Albarracin, Anna Mikeda, Alejandro Jimenez Rodriguez, Sanjeev Namjoshi, Dalton Sakthivadivel, Hongju Pae, Harshil Shah, Philip Wilson",
-        venue: "arXiv, 2026",
-        type: "Preprint",
-        links: [{ label: "arXiv", href: "https://arxiv.org/abs/2602.20936" }],
+          "Mahault Albarracin, Hongju Pae, Philip Wilson, Anna Mikeda, Alejandro Jimenez-Rodriguez, Sanjeev Namjoshi, Harshil Kartik Shah",
+        venue: "Journal of the Royal Society Interface 23 (245), 20260208 (2026)",
+        type: "Journal article",
+        links: [
+          { label: "Article", href: "https://doi.org/10.1098/rsif.2026.0208" },
+          { label: "arXiv", href: "https://arxiv.org/abs/2602.20936" },
+        ],
       },
     ],
   },

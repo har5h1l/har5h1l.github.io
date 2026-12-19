@@ -1,5 +1,10 @@
 # Site status
 
+## December 18, 2026
+
+- [Publications](../src/data/publications.js): the empathy modelling paper is now a journal article (J. R. Soc. Interface 23 (245), 20260208) with a DOI link, and keeps the arXiv link. Authors follow the journal citation.
+- `npm run build` passes. `Home.test.jsx` fails before and after this change (expects 4 list items, gets 5). Desktop and mobile wrapping not visually checked.
+
 ## December 4, 2026
 
 - [Publications](../src/pages/Publications.jsx) now lists *Learning by Explaining: Social Inference and Learning in Active Inference* as a 2026 preprint, with the GitHub repository as its citation link.
